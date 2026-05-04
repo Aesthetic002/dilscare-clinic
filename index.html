@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dilscare Health Centre — Mahalakshmi Layout, Bengaluru</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css"/>
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --green:       #0d5c4b;
+      --green-md:    #1a7a62;
+      --green-light: #14b8a6;
+      --green-pale:  #e6f7f3;
+      --gold:        #e8a020;
+      --gold-lt:     #f5b942;
+      --bg:          #f4faf7;
+      --white:       #ffffff;
+      --dark:        #081410;
+      --text:        #1a2b24;
+      --muted:       #587069;
+      --border:      #cce8dc;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; }
+
+    /* ── UTILITIES ── */
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700; line-height: 1.12;
+      color: var(--dark); margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 1rem; color: var(--muted);
+      line-height: 1.82; max-width: 560px;
+    }
+    .section-wrap {
+      max-width: 1280px; margin: 0 auto;
+      padding: 7rem 2.5rem;
+    }
+    .section-center {
+      text-align: center; margin-bottom: 4rem;
+    }
+    .section-center .section-sub { margin: 0 auto; }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000; padding: 1.6rem 0;
+      transition: all 0.4s cubic-bezier(.4,0,.2,1);
+    }
+    #navbar.scrolled {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(20px);
+      padding: 0.9rem 0;
+      box-shadow: 0 4px 28px rgba(13,92,75,0.1);
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 0 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.95rem; font-weight: 700;
+      color: white; letter-spacing: -0.01em;
+      transition: color 0.4s;
+    }
+    #navbar.scrolled .nav-logo { color: var(--green); }
+    .nav-logo span { color: var(--gold-lt); }
+    #navbar.scrolled .nav-logo span { color: var(--gold); }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.88rem; font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      transition: color 0.3s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute;
+      bottom: -4px; left: 0; right: 0; height: 2px;
+      background: var(--gold-lt);
+      transform: scaleX(0); transition: transform 0.3s ease;
+    }
+    .nav-links a:hover { color: white; }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    #navbar.scrolled .nav-links a { color: var(--muted); }
+    #navbar.scrolled .nav-links a:hover { color: var(--green); }
+    #navbar.scrolled .nav-links a::after { background: var(--green); }
+
+    .nav-cta {
+      background: var(--gold); color: #0a1a14;
+      font-weight: 700; font-size: 0.85rem;
+      padding: 0.65rem 1.5rem; border-radius: 50px;
+      transition: all 0.3s; letter-spacing: 0.02em;
+    }
+    .nav-cta:hover {
+      background: var(--gold-lt);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(232,160,32,0.4);
+    }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: white; border-radius: 2px;
+      transition: all 0.35s ease;
+    }
+    #navbar.scrolled .hamburger span { background: var(--green); }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 999;
+      background: var(--green);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2.5rem;
+      opacity: 0; pointer-events: none;
+      transform: translateX(100%);
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(.4,0,.2,1);
+    }
+    .mobile-menu.open {
+      opacity: 1; pointer-events: auto;
+      transform: translateX(0);
+    }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem; font-weight: 700;
+      color: white; transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold-lt); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; height: 100vh; min-height: 640px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-bg .swiper,
+    .hero-bg .swiper-wrapper,
+    .hero-bg .swiper-slide { width: 100%; height: 100%; }
+    .hero-bg .swiper-slide img {
+      width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.07);
+      transition: transform 6s ease;
+    }
+    .hero-bg .swiper-slide-active img { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        160deg,
+        rgba(8,20,16,0.58) 0%,
+        rgba(8,20,16,0.72) 60%,
+        rgba(8,20,16,0.85) 100%
+      );
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; color: white;
+      max-width: 860px; padding: 0 2rem;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      backdrop-filter: blur(8px);
+      color: white; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.55rem 1.3rem; border-radius: 50px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-badge-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold-lt);
+      animation: heroPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes heroPulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:0.45; transform:scale(0.75); }
+    }
+    .hero-content h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 6.5vw, 5.8rem);
+      font-weight: 700; line-height: 1.07;
+      color: white; margin-bottom: 1.5rem;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.28);
+    }
+    .hero-content h1 em { font-style: italic; color: var(--gold-lt); }
+    .hero-content p {
+      font-size: 1.1rem; color: rgba(255,255,255,0.88);
+      line-height: 1.82; max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem;
+      justify-content: center; flex-wrap: wrap;
+    }
+    .btn-prim {
+      background: var(--green); color: white;
+      font-weight: 600; font-size: 0.9rem;
+      padding: 0.9rem 2.1rem; border-radius: 50px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 22px rgba(13,92,75,0.45);
+    }
+    .btn-prim:hover {
+      background: var(--green-md);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(13,92,75,0.5);
+    }
+    .btn-ghost {
+      border: 2px solid rgba(255,255,255,0.55);
+      color: white; font-weight: 600; font-size: 0.9rem;
+      padding: 0.9rem 2.1rem; border-radius: 50px;
+      transition: all 0.3s;
+    }
+    .btn-ghost:hover {
+      background: white; color: var(--green);
+      border-color: white;
+    }
+
+    .hero-scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%); z-index: 2;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 0.6rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: scrollAnim 2s ease-in-out infinite;
+    }
+    @keyframes scrollAnim {
+      0% { transform:scaleY(0); transform-origin:top; opacity:1; }
+      49% { transform:scaleY(1); transform-origin:top; opacity:1; }
+      50% { transform:scaleY(1); transform-origin:bottom; opacity:1; }
+      100% { transform:scaleY(0); transform-origin:bottom; opacity:0; }
+    }
+
+    /* ── INFO BAR ── */
+    .info-bar {
+      background: var(--green); color: white;
+      padding: 1.3rem 2.5rem;
+    }
+    .info-bar-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; justify-content: center;
+      gap: 3.5rem; flex-wrap: wrap;
+    }
+    .info-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.88rem;
+    }
+    .info-icon { font-size: 1.15rem; }
+    .info-label {
+      display: block; font-size: 0.68rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      opacity: 0.65; margin-bottom: 0.1rem;
+    }
+    .info-val a { color: white; }
+    .info-val a:hover { text-decoration: underline; }
+
+    /* ── SERVICES ── */
+    #services { background: white; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.4rem;
+    }
+    .svc-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.1rem 1.75rem;
+      position: relative; overflow: hidden;
+      transition: all 0.38s cubic-bezier(.4,0,.2,1);
+      cursor: default;
+    }
+    .svc-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--green), var(--green-light));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.38s ease;
+    }
+    .svc-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 55px rgba(13,92,75,0.14);
+      border-color: transparent; background: white;
+    }
+    .svc-card:hover::before { transform: scaleX(1); }
+    .svc-icon {
+      width: 56px; height: 56px;
+      background: var(--green-pale); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.65rem; margin-bottom: 1.2rem;
+      transition: background 0.3s;
+    }
+    .svc-card:hover .svc-icon { background: var(--green-pale); }
+    .svc-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--dark); margin-bottom: 0.55rem;
+    }
+    .svc-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── HOME SERVICES BANNER ── */
+    .home-banner {
+      background: linear-gradient(145deg, #0a4538 0%, var(--green) 55%, #0f6655 100%);
+      padding: 6rem 2.5rem;
+    }
+    .home-banner-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .home-banner-text .section-title { color: white; }
+    .home-banner-text .section-sub { color: rgba(255,255,255,0.72); }
+    .feat-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-top: 2.2rem;
+    }
+    .feat-item {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 1.1rem;
+      transition: background 0.25s;
+    }
+    .feat-item:hover { background: rgba(255,255,255,0.13); }
+    .feat-icon { font-size: 1.45rem; flex-shrink: 0; }
+    .feat-name { font-size: 0.87rem; font-weight: 600; color: white; margin-bottom: 0.18rem; }
+    .feat-sub { font-size: 0.78rem; color: rgba(255,255,255,0.58); }
+
+    .home-banner-photos {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .home-banner-photos img {
+      border-radius: 14px; height: 195px;
+      width: 100%; object-fit: cover;
+    }
+    .home-banner-photos img:first-child {
+      grid-column: 1/-1; height: 245px;
+    }
+
+    /* ── DOCTORS ── */
+    #doctors { background: var(--bg); }
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px,1fr));
+      gap: 2rem;
+    }
+    .doc-card {
+      background: white; border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(13,92,75,0.07);
+      transition: all 0.4s cubic-bezier(.4,0,.2,1);
+    }
+    .doc-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 24px 64px rgba(13,92,75,0.18);
+    }
+    .doc-photo {
+      height: 310px; overflow: hidden;
+      position: relative; background: var(--green-pale);
+    }
+    .doc-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      transition: transform 0.55s ease;
+    }
+    .doc-card:hover .doc-photo img { transform: scale(1.06); }
+    .doc-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #d4eee6, #b8dfd3);
+    }
+    .doc-initials {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5.5rem; font-weight: 700;
+      color: var(--green); opacity: 0.35;
+    }
+    .doc-badge {
+      position: absolute; top: 1rem; right: 1rem;
+      background: var(--gold); color: #0a1a14;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 0.3rem 0.8rem; border-radius: 50px;
+    }
+    .doc-info {
+      padding: 1.65rem;
+      border-top: 3px solid var(--green-pale);
+    }
+    .doc-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--dark); margin-bottom: 0.28rem;
+    }
+    .doc-spec {
+      font-size: 0.78rem; font-weight: 700;
+      color: var(--green-md); text-transform: uppercase;
+      letter-spacing: 0.07em; margin-bottom: 0.5rem;
+    }
+    .doc-quals { font-size: 0.84rem; color: var(--muted); }
+
+    /* ── GALLERY ── */
+    #gallery { background: white; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 210px;
+      gap: 1rem;
+    }
+    .gl-item {
+      border-radius: 12px; overflow: hidden;
+      position: relative; cursor: zoom-in;
+    }
+    .gl-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+    .gl-item:hover img { transform: scale(1.09); }
+    .gl-overlay {
+      position: absolute; inset: 0;
+      background: rgba(13,92,75,0.48);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.3s;
+      font-size: 1.8rem; color: white;
+    }
+    .gl-item:hover .gl-overlay { opacity: 1; }
+    .gl-item.wide { grid-column: span 2; }
+    .gl-item.tall { grid-row: span 2; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--dark); }
+    .contact-wrap {
+      max-width: 1280px; margin: 0 auto;
+      padding: 7rem 2.5rem;
+    }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; margin-top: 4rem; align-items: start;
+    }
+    .c-items { display: flex; flex-direction: column; gap: 1.8rem; }
+    .c-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .c-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; flex-shrink: 0;
+    }
+    .c-label {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.35rem;
+    }
+    .c-val {
+      font-size: 0.93rem; color: rgba(255,255,255,0.72);
+      line-height: 1.7;
+    }
+    .c-val a { color: var(--green-light); }
+    .c-val a:hover { text-decoration: underline; }
+    .chips { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 0.65rem; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.13);
+      color: rgba(255,255,255,0.75);
+      font-size: 0.8rem; font-weight: 500;
+      padding: 0.38rem 0.85rem; border-radius: 50px;
+      transition: background 0.2s;
+    }
+    .chip:hover { background: rgba(255,255,255,0.16); color: white; }
+
+    .map-block {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      height: 420px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem;
+    }
+    .map-block p { color: rgba(255,255,255,0.35); font-size: 0.9rem; text-align: center; }
+    .map-block a {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--green); color: white;
+      font-weight: 600; font-size: 0.88rem;
+      padding: 0.75rem 1.6rem; border-radius: 50px;
+      transition: background 0.25s;
+    }
+    .map-block a:hover { background: var(--green-md); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #040c09; padding: 2rem 2.5rem;
+      color: rgba(255,255,255,0.38);
+    }
+    .footer-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 1rem;
+      font-size: 0.83rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; color: rgba(255,255,255,0.45);
+    }
+    .footer-logo span { color: var(--gold); }
+
+    /* Floating call button */
+    .float-cta {
+      position: fixed; bottom: 1.75rem; right: 1.75rem;
+      z-index: 800; display: flex; align-items: center; gap: 0.65rem;
+      background: var(--green); color: white;
+      font-weight: 700; font-size: 0.86rem;
+      padding: 0.82rem 1.45rem; border-radius: 50px;
+      box-shadow: 0 8px 28px rgba(13,92,75,0.45);
+      transition: all 0.3s;
+    }
+    .float-cta:hover {
+      background: var(--green-md);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(13,92,75,0.55);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .home-banner-inner { grid-template-columns: 1fr; gap: 0; }
+      .home-banner-photos { display: none; }
+      .gallery-grid { grid-template-columns: repeat(3,1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); }
+      .feat-grid { grid-template-columns: 1fr; }
+      .info-bar-inner { gap: 1.75rem; }
+      .doctors-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 520px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gl-item.wide { grid-column: span 1; }
+      .gl-item.tall { grid-row: span 1; }
+      .doctors-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Dils<span>care</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#doctors">Our Doctors</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:9591761794" class="nav-cta">📞 Call Now</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#doctors" onclick="toggleMenu()">Our Doctors</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="tel:9591761794" onclick="toggleMenu()" style="color:var(--gold-lt);">📞 9591761794</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="swiper heroSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.44.07.jpeg" alt="Dilscare Health Centre"/></div>
+        <div class="swiper-slide"><img src="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.44.23.jpeg" alt="Dilscare Interior"/></div>
+        <div class="swiper-slide"><img src="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.51.37.jpeg" alt="Dilscare Clinic"/></div>
+        <div class="swiper-slide"><img src="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.54.10.jpeg" alt="Dilscare Facilities"/></div>
+        <div class="swiper-slide"><img src="Clinic%20Photos/WhatsApp%20Image%202026-04-29%20at%2022.48.58.jpeg" alt="Dilscare Health Centre"/></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-aos="fade-down" data-aos-duration="700">
+      <span class="hero-badge-dot"></span>
+      Dilscare Health Centre
+    </div>
+    <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="120">
+      Your Health.<br><em>Our Commitment.</em>
+    </h1>
+    <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="220">
+      Dilscare Health Centre brings together expert specialists in diabetology, vascular surgery, urology, dermatology &amp; more — all under one roof.
+    </p>
+    <div class="hero-btns" data-aos="fade-up" data-aos-duration="700" data-aos-delay="320">
+      <a href="#services" class="btn-prim">Explore Services</a>
+      <a href="#contact" class="btn-ghost">Find Us</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ══ INFO BAR ══ -->
+<div class="info-bar">
+  <div class="info-bar-inner">
+    <div class="info-item">
+      <span class="info-icon">🕐</span>
+      <div>
+        <span class="info-label">Timings</span>
+        <span class="info-val">Mon–Sat: 5–9 PM &nbsp;|&nbsp; Sun: 7 AM–12 PM</span>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">📞</span>
+      <div>
+        <span class="info-label">Call Us</span>
+        <span class="info-val">
+          <a href="tel:9591761794">9591761794</a> &nbsp;|&nbsp; <a href="tel:9740666968">9740666968</a>
+        </span>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">💰</span>
+      <div>
+        <span class="info-label">Consultation</span>
+        <span class="info-val">₹400 &nbsp;(Optional)</span>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">📍</span>
+      <div>
+        <span class="info-label">Location</span>
+        <span class="info-val">#738, 8th Main, Mahalakshmi Layout, Bengaluru 560086</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SERVICES ══ -->
+<section id="services" style="background:white;">
+  <div class="section-wrap">
+    <div class="section-center" data-aos="fade-up">
+      <div class="eyebrow">What We Offer</div>
+      <h2 class="section-title">Comprehensive Medical Services</h2>
+      <p class="section-sub">Expert care across multiple specialities, backed by experienced doctors and modern facilities.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="50">
+        <div class="svc-icon">🩸</div>
+        <h3>Diabetology</h3>
+        <p>Expert management of diabetes, blood sugar control, and prevention of diabetic complications including diabetic foot care.</p>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="svc-icon">🥗</div>
+        <h3>Dietician &amp; Nutrition</h3>
+        <p>Personalised nutrition plans to manage weight, lifestyle diseases, and support recovery from chronic conditions.</p>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="150">
+        <div class="svc-icon">❤️</div>
+        <h3>Hypertension Management</h3>
+        <p>Dedicated care for blood pressure control, heart health monitoring, and cardiovascular risk reduction.</p>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="svc-icon">🦋</div>
+        <h3>Thyroid Disorders</h3>
+        <p>Diagnosis and management of hypothyroidism, hyperthyroidism, and other thyroid conditions.</p>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="250">
+        <div class="svc-icon">⚖️</div>
+        <h3>Obesity &amp; Lifestyle</h3>
+        <p>Comprehensive obesity management and lifestyle disease treatment to help you achieve optimal health.</p>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="svc-icon">🫀</div>
+        <h3>Vascular Surgery</h3>
+        <p>Surgical and non-surgical treatment for conditions affecting veins, arteries, and the vascular system.</p>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="350">
+        <div class="svc-icon">🔬</div>
+        <h3>Urology</h3>
+        <p>Comprehensive care for urinary tract disorders, kidney conditions, and urological health.</p>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="svc-icon">🧴</div>
+        <h3>Dermatology</h3>
+        <p>Expert diagnosis and treatment for skin, hair, and nail conditions by a qualified dermatologist.</p>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="450">
+        <div class="svc-icon">💓</div>
+        <h3>ECG</h3>
+        <p>Advanced electrocardiogram services for quick and accurate cardiac health assessment on-site.</p>
+      </div>
+      <div class="svc-card" data-aos="fade-up" data-aos-delay="500">
+        <div class="svc-icon">🩹</div>
+        <h3>Procedures &amp; Dressing</h3>
+        <p>Day-care procedures, suturing, wound dressing, and specialised diabetic foot management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOME SERVICES BANNER ══ -->
+<div class="home-banner">
+  <div class="home-banner-inner">
+    <div class="home-banner-text" data-aos="fade-right" data-aos-duration="800">
+      <div class="eyebrow">Beyond the Clinic</div>
+      <h2 class="section-title">Care That Comes to You</h2>
+      <p class="section-sub">We understand not everyone can visit the clinic. Our services come directly to your doorstep.</p>
+      <div class="feat-grid">
+        <div class="feat-item">
+          <span class="feat-icon">📱</span>
+          <div>
+            <div class="feat-name">Teleconsultation</div>
+            <div class="feat-sub">Consult online from anywhere</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-icon">🏠</span>
+          <div>
+            <div class="feat-name">Home Visits</div>
+            <div class="feat-sub">Doctor at your doorstep</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-icon">🩸</span>
+          <div>
+            <div class="feat-name">Home Blood Collection</div>
+            <div class="feat-sub">Lab tests at home</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-icon">💓</span>
+          <div>
+            <div class="feat-name">Home ECG</div>
+            <div class="feat-sub">Cardiac testing at home</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-icon">💊</span>
+          <div>
+            <div class="feat-name">Nursing Care</div>
+            <div class="feat-sub">Professional home nursing</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-icon">🗓️</span>
+          <div>
+            <div class="feat-name">Book on Eka Care</div>
+            <div class="feat-sub">Appointments online</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="home-banner-photos" data-aos="fade-left" data-aos-duration="800" data-aos-delay="150">
+      <img src="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.52.42.jpeg" alt="Clinic"/>
+      <img src="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.54.35.jpeg" alt="Clinic"/>
+      <img src="Clinic%20Photos/WhatsApp%20Image%202026-04-29%20at%2022.49.00.jpeg" alt="Clinic"/>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DOCTORS ══ -->
+<section id="doctors">
+  <div class="section-wrap">
+    <div class="section-center" data-aos="fade-up">
+      <div class="eyebrow">Expert Care</div>
+      <h2 class="section-title">Meet Our Doctors</h2>
+      <p class="section-sub">A multidisciplinary team of qualified specialists dedicated to your health and wellbeing.</p>
+    </div>
+    <div class="doctors-grid">
+
+      <!-- Dr Babu Dilip -->
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="60">
+        <div class="doc-photo">
+          <img src="Doctors/Dr%20Babu%20Dilip/WhatsApp%20Image%202026-04-30%20at%2007.14.30.jpeg" alt="Dr Babu Dilip"/>
+          <span class="doc-badge">Managing Director</span>
+        </div>
+        <div class="doc-info">
+          <h3>Dr Babu Dilip</h3>
+          <div class="doc-spec">Diabetology &amp; General Medicine</div>
+          <div class="doc-quals">MBBS &middot; MD &middot; PGDFM &middot; FIDM</div>
+        </div>
+      </div>
+
+      <!-- Dr Jyothi Krishnamurthy -->
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="120">
+        <div class="doc-photo">
+          <img src="Doctors/Dr%20Jyothi%20Krishnamurthy/WhatsApp%20Image%202026-04-30%20at%2019.08.35.jpeg" alt="Dr Jyothi Krishnamurthy"/>
+        </div>
+        <div class="doc-info">
+          <h3>Dr Jyothi Krishnamurthy</h3>
+          <div class="doc-spec">Diabetology</div>
+          <div class="doc-quals">MBBS &middot; Fellowship in Diabetology (DIACON)</div>
+        </div>
+      </div>
+
+      <!-- Dr Abhilash Venugopal -->
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="180">
+        <div class="doc-photo">
+          <img src="Doctors/Dr%20Abhilash%20Venugopal/WhatsApp%20Image%202026-04-30%20at%2006.57.43.jpeg" alt="Dr Abhilash Venugopal"/>
+        </div>
+        <div class="doc-info">
+          <h3>Dr Abhilash Venugopal</h3>
+          <div class="doc-spec">Vascular Surgery</div>
+          <div class="doc-quals">MBBS &middot; MS &middot; MCH (Vascular Surgery)</div>
+        </div>
+      </div>
+
+      <!-- Dr Vinay -->
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="doc-photo">
+          <img src="Doctors/Dr%20Vinay/WhatsApp%20Image%202026-04-30%20at%2011.37.05.jpeg" alt="Dr Vinay"/>
+        </div>
+        <div class="doc-info">
+          <h3>Dr Vinay</h3>
+          <div class="doc-spec">Urology</div>
+          <div class="doc-quals">MBBS &middot; MS &middot; DNB (Urology)</div>
+        </div>
+      </div>
+
+      <!-- Dr Tejaswini -->
+      <div class="doc-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="doc-photo">
+          <div class="doc-placeholder">
+            <div class="doc-initials">DT</div>
+          </div>
+        </div>
+        <div class="doc-info">
+          <h3>Dr Tejaswini</h3>
+          <div class="doc-spec">Dermatology</div>
+          <div class="doc-quals">MBBS &middot; MD (Dermatology)</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section id="gallery" style="background:white;">
+  <div class="section-wrap">
+    <div class="section-center" data-aos="fade-up">
+      <div class="eyebrow">Inside Dilscare</div>
+      <h2 class="section-title">Clinic Gallery</h2>
+      <p class="section-sub">A look inside our modern, well-equipped health centre designed for your comfort and care.</p>
+    </div>
+    <div class="gallery-grid">
+
+      <div class="gl-item wide" data-aos="zoom-in" data-aos-delay="50">
+        <a href="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.44.07.jpeg" class="glightbox" data-gallery="g1" data-description="Dilscare Health Centre">
+          <img src="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.44.07.jpeg" alt="Clinic"/>
+          <div class="gl-overlay">🔍</div>
+        </a>
+      </div>
+      <div class="gl-item tall" data-aos="zoom-in" data-aos-delay="80">
+        <a href="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.52.42.jpeg" class="glightbox" data-gallery="g1">
+          <img src="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.52.42.jpeg" alt="Clinic"/>
+          <div class="gl-overlay">🔍</div>
+        </a>
+      </div>
+      <div class="gl-item" data-aos="zoom-in" data-aos-delay="110">
+        <a href="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.44.23.jpeg" class="glightbox" data-gallery="g1">
+          <img src="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.44.23.jpeg" alt="Clinic"/>
+          <div class="gl-overlay">🔍</div>
+        </a>
+      </div>
+      <div class="gl-item" data-aos="zoom-in" data-aos-delay="140">
+        <a href="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.54.10.jpeg" class="glightbox" data-gallery="g1">
+          <img src="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.54.10.jpeg" alt="Clinic"/>
+          <div class="gl-overlay">🔍</div>
+        </a>
+      </div>
+      <div class="gl-item" data-aos="zoom-in" data-aos-delay="100">
+        <a href="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.51.37.jpeg" class="glightbox" data-gallery="g1">
+          <img src="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.51.37.jpeg" alt="Clinic"/>
+          <div class="gl-overlay">🔍</div>
+        </a>
+      </div>
+      <div class="gl-item" data-aos="zoom-in" data-aos-delay="130">
+        <a href="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.54.37.jpeg" class="glightbox" data-gallery="g1">
+          <img src="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.54.37.jpeg" alt="Clinic"/>
+          <div class="gl-overlay">🔍</div>
+        </a>
+      </div>
+      <div class="gl-item" data-aos="zoom-in" data-aos-delay="160">
+        <a href="Clinic%20Photos/WhatsApp%20Image%202026-04-29%20at%2022.48.58.jpeg" class="glightbox" data-gallery="g1">
+          <img src="Clinic%20Photos/WhatsApp%20Image%202026-04-29%20at%2022.48.58.jpeg" alt="Clinic"/>
+          <div class="gl-overlay">🔍</div>
+        </a>
+      </div>
+      <div class="gl-item" data-aos="zoom-in" data-aos-delay="190">
+        <a href="Clinic%20Photos/WhatsApp%20Image%202026-04-29%20at%2022.49.00.jpeg" class="glightbox" data-gallery="g1">
+          <img src="Clinic%20Photos/WhatsApp%20Image%202026-04-29%20at%2022.49.00.jpeg" alt="Clinic"/>
+          <div class="gl-overlay">🔍</div>
+        </a>
+      </div>
+      <div class="gl-item" data-aos="zoom-in" data-aos-delay="150">
+        <a href="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.54.24.jpeg" class="glightbox" data-gallery="g1">
+          <img src="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.54.24.jpeg" alt="Clinic"/>
+          <div class="gl-overlay">🔍</div>
+        </a>
+      </div>
+      <div class="gl-item" data-aos="zoom-in" data-aos-delay="180">
+        <a href="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.54.35.jpeg" class="glightbox" data-gallery="g1">
+          <img src="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.54.35.jpeg" alt="Clinic"/>
+          <div class="gl-overlay">🔍</div>
+        </a>
+      </div>
+      <div class="gl-item wide" data-aos="zoom-in" data-aos-delay="210">
+        <a href="Clinic%20Photos/WhatsApp%20Image%202026-04-29%20at%2022.49.01.jpeg" class="glightbox" data-gallery="g1">
+          <img src="Clinic%20Photos/WhatsApp%20Image%202026-04-29%20at%2022.49.01.jpeg" alt="Clinic"/>
+          <div class="gl-overlay">🔍</div>
+        </a>
+      </div>
+      <div class="gl-item" data-aos="zoom-in" data-aos-delay="240">
+        <a href="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.53.38.jpeg" class="glightbox" data-gallery="g1">
+          <img src="Clinic%20Photos/WhatsApp%20Image%202026-04-28%20at%2012.53.38.jpeg" alt="Clinic"/>
+          <div class="gl-overlay">🔍</div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div data-aos="fade-up">
+      <div class="eyebrow">Visit Us</div>
+      <h2 class="section-title" style="color:white;">Get in Touch</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.52);">We're here for you. Walk in or reach out anytime.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="c-items" data-aos="fade-right" data-aos-delay="100">
+
+        <div class="c-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-label">Address</div>
+            <div class="c-val">#738, Ground Floor, 8th Main,<br>Mahalakshmi Layout, Bengaluru – 560086</div>
+          </div>
+        </div>
+
+        <div class="c-item">
+          <div class="c-icon">🕐</div>
+          <div>
+            <div class="c-label">Clinic Hours</div>
+            <div class="c-val">
+              Mon – Sat: 5:00 PM – 9:00 PM<br>
+              Sunday: 7:00 AM – 12:00 PM<br>
+              <span style="font-size:0.82rem;opacity:0.58;font-style:italic;">Dr Jyothi available Mon–Sat: 9 AM – 5 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="c-item">
+          <div class="c-icon">📞</div>
+          <div>
+            <div class="c-label">Phone</div>
+            <div class="c-val">
+              <a href="tel:9591761794">9591761794</a> &nbsp;&nbsp;
+              <a href="tel:9740666968">9740666968</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="c-item">
+          <div class="c-icon">📧</div>
+          <div>
+            <div class="c-label">Email</div>
+            <div class="c-val"><a href="mailto:dilscarehospital@gmail.com">dilscarehospital@gmail.com</a></div>
+          </div>
+        </div>
+
+        <div class="c-item">
+          <div class="c-icon">🌐</div>
+          <div>
+            <div class="c-label">Find Us Online</div>
+            <div class="chips">
+              <span class="chip">📅 Eka Care</span>
+              <span class="chip">📸 @dilscarehospital</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="map-block" data-aos="fade-left" data-aos-delay="100">
+        <span style="font-size:3rem;">📍</span>
+        <p>
+          Dilscare Health Centre<br>
+          #738, 8th Main, Mahalakshmi Layout<br>
+          Bengaluru – 560086
+        </p>
+        <a href="https://maps.google.com/?q=Dilscare+Health+Centre+Mahalakshmi+Layout+Bengaluru" target="_blank" rel="noopener">
+          Open in Google Maps →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Dils<span>care</span></div>
+    <p>© 2025 Dilscare Health Centre. Mahalakshmi Layout, Bengaluru.</p>
+    <p style="color:rgba(255,255,255,0.28);">Healthcare with Heart.</p>
+  </div>
+</footer>
+
+<!-- Floating Call Button -->
+<a href="tel:9591761794" class="float-cta">
+  📞 Call Now
+</a>
+
+<!-- ══ SCRIPTS ══ -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+<script>
+  // AOS scroll animations
+  AOS.init({
+    duration: 720,
+    once: true,
+    offset: 80,
+    easing: 'ease-out-cubic'
+  });
+
+  // Hero background image slider
+  new Swiper('.heroSwiper', {
+    effect: 'fade',
+    loop: true,
+    speed: 1300,
+    autoplay: { delay: 4500, disableOnInteraction: false },
+    fadeEffect: { crossFade: true }
+  });
+
+  // Gallery lightbox
+  GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true });
+
+  // Navbar: shrink + change colour on scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    const ham  = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileMenu');
+    ham.classList.toggle('open');
+    menu.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+</script>
+</body>
+</html>
